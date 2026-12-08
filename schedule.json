@@ -172,7 +172,9 @@
         "media/2026-12-08-reel-leaf-tips.mp4"
       ],
       "caption": "أطراف أوراق نبتتك صارت بنية ويابسة؟ 🍂\nقص الطرف وحده ما يكفي… لازم تعرف السبب: أملاح وسماد متراكم بالتربة أو سقي غير منتظم 💧\n\n🛒 www.FTM8.com\n\n#نباتات_الكويت #العناية_بالنباتات #الفطيم_للنباتات #مشاكل_النباتات #الوفرة #الكويت",
-      "status": "pending"
+      "status": "pending",
+      "attempts": 1,
+      "error": "video upload failed: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
     },
     {
       "id": "2026-12-09-banana",
