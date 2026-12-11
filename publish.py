@@ -37,7 +37,7 @@ BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 RAW_BASE = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/"
 _owner, _name = REPO.split("/")
 PAGES_BASE = f"https://{_owner}.github.io/{_name}/"  # serves video/mp4 with the right type
-MAX_LATE = timedelta(hours=12)   # skip posts that are this late
+MAX_LATE = timedelta(days=7)   # skip posts that are this late
 PREPARE_AHEAD = timedelta(hours=36)
 KW = timezone(timedelta(hours=3))
 
@@ -275,7 +275,7 @@ def main():
         if now - t > MAX_LATE:
             post["status"] = "skipped"
             post["error"] = "too late to publish"
-            failures.append(f"{post['id']} ({post['time']}): لم يُنشر لأن موعده فات بأكثر من 12 ساعة")
+            failures.append(f"{post['id']} ({post['time']}): لم يُنشر لأن موعده فات بأكثر من 7 أيام")
             dirty = True
             continue
         if post["id"] in JUST_PREPARED:
