@@ -288,6 +288,13 @@ def main():
             post["published_at"] = datetime.now(KW).isoformat(timespec="minutes")
             post.pop("error", None)
             log("  done", post["ig_media_id"])
+            if post.get("first_comment"):
+                try:
+                    post["first_comment_id"] = api("POST", f"{post['ig_media_id']}/comments",
+                                                   message=post["first_comment"])["id"]
+                    log("  first comment added")
+                except Exception as e:
+                    log("  first comment failed:", e)
         except Exception as e:
             post["attempts"] = post.get("attempts", 0) + 1
             post["error"] = str(e)[:300]
